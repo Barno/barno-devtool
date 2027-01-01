@@ -15,6 +15,7 @@ fi
 
 # Le opzioni della Feature arrivano come variabili in maiuscolo.
 semafori="${SEMAFORI:-true}"
+barra="${BARRA:-true}"
 zsh="${ZSH:-true}"
 base=/usr/local/share/barno-devtool
 
@@ -51,6 +52,13 @@ if [ "$semafori" = true ]; then
   install -D -m 755 tmux/tmux-stato.sh "$base/tmux-stato.sh"
   # Un file a parte: non tocca un managed-settings.json già presente.
   install -D -m 644 claude/semafori.json /etc/claude-code/managed-settings.d/barno-devtool.json
+fi
+
+# ── Barra di stato di Claude ─────────────────────────────────────────────────
+if [ "$barra" = true ]; then
+  install -D -m 755 claude/statusline.sh "$base/statusline.sh"
+  # Le impostazioni gestite vincono su quelle personali: la barra è la stessa in ogni container.
+  install -D -m 644 claude/barra.json /etc/claude-code/managed-settings.d/barno-devtool-barra.json
 fi
 
 # ── zsh ──────────────────────────────────────────────────────────────────────

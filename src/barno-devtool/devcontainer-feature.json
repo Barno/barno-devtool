@@ -1,6 +1,6 @@
 {
   "id": "barno-devtool",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "name": "barno-devtool",
   "description": "tmux, vim e zsh configurati, con lo stato degli agenti Claude Code nella barra di tmux. Per immagini Debian e Ubuntu.",
   "options": {
@@ -8,6 +8,11 @@
       "type": "boolean",
       "default": true,
       "description": "Mostra in tmux se ogni agente Claude lavora, aspetta una risposta o ha finito."
+    },
+    "barra": {
+      "type": "boolean",
+      "default": true,
+      "description": "Barra di stato di Claude Code: modello, effort, contesto usato e ramo git."
     },
     "zsh": {
       "type": "boolean",

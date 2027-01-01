@@ -6,6 +6,7 @@ tmux, vim e zsh configurati allo stesso modo in ogni devcontainer, con lo stato 
 - **vim**: tema Catppuccin, barra, segni git, commenti con `gc`, copia negli appunti.
 - **zsh**: prompt powerlevel10k con tema Catppuccin, suggerimenti dalla cronologia, colori mentre si scrive, `Ctrl+R` con fzf. Nessun font da installare.
 - **Semafori**: accanto a ogni agente, rosso se aspetta te, arancione se lavora, verde se è fermo.
+- **Barra di Claude**: modello, effort, contesto usato e ramo git. Vince su quella in `~/.claude/settings.json`.
 
 Claude Code parte nella modalità classica (`CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1`): quella a schermo intero cattura il mouse, e selezione e copia di tmux non funzionerebbero.
 
@@ -21,7 +22,7 @@ Copiare `src/barno-devtool` dentro la cartella `.devcontainer/` del progetto, po
 }
 ```
 
-Opzioni, tutte accese: `semafori` e `zsh`. Per spegnerne una: `"./barno-devtool": { "zsh": false }`.
+Opzioni, tutte accese: `semafori`, `barra` e `zsh`. Per spegnerne una: `"./barno-devtool": { "zsh": false }`.
 
 Le impostazioni personali in `~/.tmux.conf`, `~/.vimrc` e `~/.zshrc` vengono lette dopo e hanno la precedenza.
 
