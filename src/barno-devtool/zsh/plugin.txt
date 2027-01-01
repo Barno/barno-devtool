@@ -1,0 +1,4 @@
+romkatv/powerlevel10k@0e9b7824507d5624cbeb4603a10f9246c6d481ea
+tolkonepiu/catppuccin-powerlevel10k-themes@71af4ed21b9f04628a34d4ed4c1cb307cbd024c7
+zsh-users/zsh-autosuggestions@e52ee8ca55bcc56a17c828767a3f98f22a68d4eb
+zsh-users/zsh-syntax-highlighting@db085e4661f6aafd24e5acb5b2e17e4dd5dddf3e
