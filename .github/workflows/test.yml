@@ -1,10 +1,11 @@
 # A ogni push installa il pacchetto in container puliti e controlla che tutto si apra. Non blocca il push: avvisa.
-name: prova
+name: Test
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  installa:
+  immagine:
+    name: ${{ matrix.immagine }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     strategy:
@@ -13,4 +14,4 @@ jobs:
         immagine: ["debian:trixie-slim", "ubuntu:24.04"]
     steps:
       - uses: actions/checkout@v7
-      - run: docker run --rm -v "$PWD:/repo:ro" "${{ matrix.immagine }}" bash /repo/prova/prova.sh
+      - run: docker run --rm -v "$PWD:/repo:ro" "${{ matrix.immagine }}" bash /repo/test/test.sh

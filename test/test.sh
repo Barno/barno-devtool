@@ -1,6 +1,6 @@
 #!/bin/bash
 # Installa il pacchetto e controlla che tmux, vim, zsh, semafori e barra funzionino. Solo in un container usa e getta:
-#   docker run --rm -v "$PWD:/repo:ro" debian:trixie-slim bash /repo/prova/prova.sh
+#   docker run --rm -v "$PWD:/repo:ro" debian:trixie-slim bash /repo/test/test.sh
 set -euo pipefail
 if [ ! -e /.dockerenv ]; then echo "Va lanciato in un container usa e getta." >&2; exit 1; fi
 qui="$(cd "$(dirname "$0")/.." && pwd)"
