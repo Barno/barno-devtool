@@ -69,8 +69,8 @@ set nomodeline noexrc
 let g:gitgutter_git_args = '-c core.fsmonitor=false'
 
 " ── Plugin ──────────────────────────────────────────────────────────────────
-" gc commenta (incluso in Vim). Gli altri stanno in /usr/share/vim/vimfiles/pack, installati da install.sh.
-silent! packadd! comment
+" Stanno in /usr/share/vim/vimfiles/pack, installati da install.sh. gc commenta: vim-commentary, perché il pacchetto
+" "comment" incluso in Vim manca nelle versioni meno recenti, come quella di Ubuntu 24.04.
 " Segni delle modifiche git aggiornati dopo 300 ms, non 4 secondi.
 set updatetime=300
 

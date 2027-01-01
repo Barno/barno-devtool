@@ -2,3 +2,4 @@ catppuccin/vim@5c988d5acb4759e020eef04b036f6eab8fbb3e3a
 itchyny/lightline.vim@255f61db1a4cc36ee11eb479261d6bc471ed0819
 airblade/vim-gitgutter@90b75207bd9b55d8ac4af15f72b4e935462014d0
 tpope/vim-surround@3d188ed2113431cf8dac77be61b842acb64433d9
+tpope/vim-commentary@64a654ef4a20db1727938338310209b6a63f60c9
