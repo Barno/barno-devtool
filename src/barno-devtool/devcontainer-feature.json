@@ -1,6 +1,6 @@
 {
   "id": "barno-devtool",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "name": "barno-devtool",
   "description": "tmux, vim e zsh configurati, con lo stato degli agenti Claude Code nella barra di tmux. Per immagini Debian e Ubuntu.",
   "options": {
@@ -12,11 +12,12 @@
     "zsh": {
       "type": "boolean",
       "default": true,
-      "description": "Installa zsh con powerlevel10k (tema Catppuccin), suggerimenti, colori e fzf. Serve un Nerd Font nel terminale."
+      "description": "Installa zsh con powerlevel10k (tema Catppuccin), suggerimenti, colori e fzf. Nessun font da installare."
     }
   },
   "containerEnv": {
-    "BARNO_DEVTOOL": "container"
+    "BARNO_DEVTOOL": "container",
+    "CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN": "1"
   },
   "installsAfter": [
     "ghcr.io/devcontainers/features/common-utils",

@@ -62,14 +62,14 @@ if (( ${+commands[fzf]} )); then
 fi
 
 # ── Prompt: powerlevel10k, tema Catppuccin Mocha ─────────────────────────────
-# Serve un Nerd Font nel terminale. Un ~/.p10k.zsh personale ha la precedenza.
+# Stile "pure": solo simboli comuni, nessun font da installare. Un ~/.p10k.zsh personale ha la precedenza.
 typeset -g POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true
 if [[ -r $DEVTOOL_ZSH/plugin/romkatv-powerlevel10k/powerlevel10k.zsh-theme ]]; then
   source "$DEVTOOL_ZSH/plugin/romkatv-powerlevel10k/powerlevel10k.zsh-theme"
   if [[ -r ~/.p10k.zsh ]]; then
     source ~/.p10k.zsh
   else
-    source "$DEVTOOL_ZSH/plugin/tolkonepiu-catppuccin-powerlevel10k-themes/themes/.p10k-rainbow-catppuccin-mocha.zsh"
+    source "$DEVTOOL_ZSH/plugin/tolkonepiu-catppuccin-powerlevel10k-themes/themes/.p10k-pure-catppuccin-mocha.zsh"
   fi
   typeset -g POWERLEVEL9K_VCS_HIDE_TAGS=true
   # Se gitstatusd non parte, powerlevel10k userebbe git tramite vcs_info, e git esegue il programma scritto in
