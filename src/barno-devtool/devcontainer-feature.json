@@ -1,6 +1,6 @@
 {
   "id": "barno-devtool",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "name": "barno-devtool",
   "description": "tmux, vim e zsh configurati, con lo stato degli agenti Claude Code nella barra di tmux. Per immagini Debian e Ubuntu.",
   "options": {

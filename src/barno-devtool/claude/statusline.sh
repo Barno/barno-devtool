@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Barra di stato compatta di Claude Code. Nei container la attiva barra.json; altrove si copia in ~/.claude/statusline.sh.
 #   Principale: una riga con modello ed effort, contesto usato e sua dimensione, ramo; limiti 5h/7g solo da 80% in su.
-#   Teammate in un pannello tmux: il tipo di agente (nome e stato sono sul bordo); da 70% in su, il contesto.
+#   Teammate in un pannello tmux: la stessa riga, con davanti il tipo di agente (nome e stato sono sul bordo).
 # Vale per Mac, WSL e container: solo sintassi di bash 3.2. Serve jq.
 
-SOGLIA_CTX=70      # giallo, e visibile nei teammate; rosso da 90
+SOGLIA_CTX=70      # giallo; rosso da 90
 SOGLIA_LIMITI=80
 CACHE_SECONDI=5    # ogni quanto si richiede il ramo a git
 
@@ -36,13 +36,10 @@ colore=$VERDE
 [ "${pct:-0}" -ge "$SOGLIA_CTX" ] && colore=$GIALLO
 [ "${pct:-0}" -ge 90 ] && colore=$ROSSO
 
-# @nome lo scrive tmux-stato.sh solo nei pannelli dei teammate: se c'è, il nome è già sul bordo.
-if [ -n "${TMUX:-}" ] && [ -n "${TMUX_PANE:-}" ] &&
-  [ -n "$(tmux show -pqv -t "$TMUX_PANE" @nome 2>/dev/null)" ]; then
-  # Il tipo è il nome del file in .claude/agents/; general-purpose vuol dire nessun ruolo.
-  [ -n "$tipo" ] && printf '%s⚙ %s%s ' "$GIALLO" "$tipo" "$RST"
-  [ "${pct:-0}" -ge "$SOGLIA_CTX" ] && printf '%sctx %s%%%s' "$colore" "$pct" "$RST"
-  exit 0
+# @nome lo scrive tmux-stato.sh solo nei pannelli dei teammate. Altrove il tipo non si mostra.
+if [ -z "${TMUX:-}" ] || [ -z "${TMUX_PANE:-}" ] ||
+  [ -z "$(tmux show -pqv -t "$TMUX_PANE" @nome 2>/dev/null)" ]; then
+  tipo=''
 fi
 
 # Ramo, con * se ci sono modifiche. Una cache per sessione: progetti diversi non si mescolano.
@@ -117,6 +114,8 @@ if [ -n "$modello" ] && [ -n "$effort" ] && [ $((usate + 6 + ${#modello} + ${#ef
 else
   aggiungi prima "$modello" "$CIANO"
 fi
+# Il tipo è il nome del file in .claude/agents/.
+aggiungi prima "${tipo:+⚙ $tipo}" "$GIALLO"
 limiti=''
 [ "${lim5:-0}" -ge "$SOGLIA_LIMITI" ] && limiti="5h ${lim5}%"
 [ "${lim7:-0}" -ge "$SOGLIA_LIMITI" ] && limiti="${limiti:+$limiti }7g ${lim7}%"
